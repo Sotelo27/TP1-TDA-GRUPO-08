@@ -33,7 +33,6 @@ _(Completar: sets utilizados y criterios con que se tomaron.)_
 _(Completar: tiempos de cada set y gráfico de `graficos/`.)_
 
 ## 7. Informe de resultados
-
 - Tabla por ejecución: resultado, óptimo, épsilon y tiempo.
 - Efecto de épsilon sobre el error y sobre el tiempo.
 - ¿Los tiempos se corresponden con la complejidad determinada inicialmente?

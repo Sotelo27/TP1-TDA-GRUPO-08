@@ -8,11 +8,18 @@ Generar en casos/ los archivos mochila<n>.txt con el formato de crear_mochila.py
 de la catedra (primera linea: capacidad; siguientes: peso,beneficio), y
 justificar en el informe el criterio con que se eligieron los tamanios.
 """
+import os
+import random
 
+from crear_mochila import crear_mochila, CARPETA_CASOS
+
+TAMANIOS = [10, 20, 40, 60, 80, 100]
 
 def main():
-    raise NotImplementedError("generar_casos del Problema 2: pendiente")
+    random.seed(0)      # opcional: asi siempre salen los mismos casos
+    os.makedirs(CARPETA_CASOS, exist_ok=True)
 
-
-if __name__ == "__main__":
-    main()
+    for n in TAMANIOS:
+        crear_mochila(n)
+        
+main()
