@@ -103,18 +103,40 @@ def imprimir_tabla(resultados, tamanios, epsilons, optimos):
             print(f"{n:>5} {eps:>6.2f} {beneficio:>8} {optimo:>8} "
                   f"{ratio:>7.3f} {tiempo:>10.4f}")
 
+def calcular_constante(resultados, tamanios, epsilons):
+    # Ajuste por cuadrados minimos de T = c * n^3 / eps
+    suma_tx = 0
+    suma_xx = 0
+    for n in tamanios:
+        for eps in epsilons:
+            x = (n ** 3) / eps
+            tiempo = resultados[(n, eps)][1]
+            suma_tx = suma_tx + tiempo * x
+            suma_xx = suma_xx + x * x
+    return suma_tx / suma_xx
+
+
 def grafico_tiempo_vs_n(resultados, tamanios, epsilons):
-    # Una linea por cada epsilon. Esperado: crece como n^3.
+    # Puntos medidos y curva teorica c * n^3 / eps, una por cada epsilon
+    c = calcular_constante(resultados, tamanios, epsilons)
+    print("Constante de ajuste c =", c)
+
     plt.figure()
     for eps in epsilons:
-        tiempos = []
+        medidos = []
+        teoricos = []
         for n in tamanios:
-            tiempos.append(resultados[(n, eps)][1])
-        plt.plot(tamanios, tiempos, marker="o", label="e = " + str(eps))
+            medidos.append(resultados[(n, eps)][1])
+            teoricos.append(c * (n ** 3) / eps)
+
+        puntos = plt.plot(tamanios, medidos, marker="o", linestyle="none",
+                          label="medido, e = " + str(eps))
+        # la curva teorica usa el mismo color que sus puntos
+        plt.plot(tamanios, teoricos, linestyle="--", color=puntos[0].get_color())
 
     plt.xlabel("Cantidad de items (n)")
     plt.ylabel("Tiempo de ejecucion (s)")
-    plt.title("FPTAS: tiempo vs n")
+    plt.title("Tiempo medido vs curva teorica c * n^3 / e")
     plt.legend()
     plt.grid(True)
     guardar_grafico("tiempo_vs_n.png")
@@ -161,7 +183,7 @@ def grafico_calidad_vs_eps(resultados, tamanios, epsilons, optimos):
     plt.title("FPTAS: calidad de la solucion")
     plt.legend()
     plt.grid(True)
-    guardar_grafico("grafico.png")
+    guardar_grafico("calidad_vs_eps.png")
 
 def main():
     ruta = os.path.join(CARPETA, NOMBRE_RESULTADOS)
